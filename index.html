@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Flea Market Scanner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css?v=1.0">
+  <script>
+    window.onerror = function(msg, url, line) {
+      const err = document.getElementById('load-error');
+      if (err) err.style.display = 'block';
+      console.error(msg, url, line);
+    };
+  </script>
+</head>
+<body>
+  <div id="load-error" style="display:none; padding:2rem; color:#f55; background:#111; text-align:center;">
+    Failed to load app. Check console or refresh. Version 1.0
+  </div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen">
+    <div class="start-content">
+      <h1>Flea Market Scanner</h1>
+      <p class="tagline">Point your camera at a table. Instant eBay resale prices.</p>
+      <button id="open-camera" class="big-btn">Open Camera</button>
+      <button id="scan-photo" class="big-btn secondary">Scan a Photo</button>
+      <button id="open-settings" class="text-btn">Settings</button>
+      <div class="version">version 1.0</div>
+    </div>
+  </div>
+
+  <!-- Scanner Screen -->
+  <div id="scanner-screen" class="screen hidden">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div id="hud">
+      <div class="top-bar">
+        <span id="status-dot" class="dot"></span>
+        <span class="app-name">FleaScan</span>
+        <span id="mode-label">Table</span>
+        <span id="item-count">0 items</span>
+      </div>
+      <div id="tags-container"></div>
+      <div class="bottom-bar">
+        <div id="status-msg" class="status-msg">Hold steady to scan</div>
+        <div class="controls">
+          <button id="mode-table" class="mode-btn active">Table</button>
+          <button id="mode-item" class="mode-btn">Item</button>
+          <button id="mode-real" class="mode-btn">Real?</button>
+          <button id="close-scan" class="icon-btn">✕</button>
+          <button id="gallery-btn" class="icon-btn">🖼</button>
+          <button id="torch-btn" class="icon-btn hidden">💡</button>
+        </div>
+      </div>
+    </div>
+    <div id="item-card" class="card hidden"></div>
+    <div id="diagnostics" class="diag hidden"></div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="settings-screen" class="screen hidden">
+    <div class="settings-content">
+      <h2>Settings</h2>
+      <label>Gemini API Key (free from Google AI Studio)</label>
+      <input type="password" id="api-key" placeholder="Paste your free API key">
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">How to get a free key →</a>
+      <button id="test-key" class="big-btn secondary">Test my key</button>
+      <div id="test-results"></div>
+      <label>Gold threshold (USD)</label>
+      <input type="number" id="gold-threshold" value="500" min="50">
+      <button id="save-settings" class="big-btn">Save & Close</button>
+      <button id="back-from-settings" class="text-btn">Back</button>
+    </div>
+  </div>
+
+  <input type="file" id="photo-input" accept="image/*" style="display:none">
+
+  <script type="module" src="app.js?v=1.0"></script>
+</body>
+</html>
